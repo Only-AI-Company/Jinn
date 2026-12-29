@@ -1,7 +1,9 @@
 {
   "name": "@jinn/desktop",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
+  "author": "Only-AI-Company",
+  "homepage": "https://jinn.jindequan.top",
   "description": "Jinn v2 — Personal Autonomous Desktop Agent powered by Pi 1.11.0",
   "type": "module",
   "main": "./out/main/index.js",

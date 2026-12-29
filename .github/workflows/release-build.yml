@@ -1,0 +1,50 @@
+name: Build desktop installers
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            target: win-x64
+            file: Jinn-win-x64.exe
+          - os: ubuntu-22.04
+            target: linux-x64
+            file: Jinn-linux-x64.AppImage
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - if: runner.os == 'Windows'
+        run: pnpm --filter @jinn/desktop package:win nsis --x64 --publish never --config.artifactName=Jinn-win-x64.exe
+      - if: runner.os == 'Linux'
+        run: pnpm --filter @jinn/desktop package:linux AppImage --x64 --publish never --config.linux.executableName=jinn --config.artifactName=Jinn-linux-x64.AppImage
+      - name: Check bundled resources
+        shell: bash
+        run: |
+          set -eu
+          resources="release/${{ runner.os == 'Windows' && 'win' || 'linux' }}-unpacked/resources"
+          test -s "$resources/app.asar"
+          test -s "$resources/RARE-UI-LICENSE.txt"
+          test -s "$resources/packages/pi-ext-gmail/package.json"
+          test -z "$(find "$resources" -name builtin-client.json -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jinn-${{ matrix.target }}
+          path: release/${{ matrix.file }}
+          if-no-files-found: error
+          retention-days: 7

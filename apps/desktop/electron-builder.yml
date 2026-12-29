@@ -13,6 +13,10 @@ asarUnpack:
   - "**/*.node"
   - out/native/jinn-keychain-helper
 extraResources:
+  - from: ../../LICENSE
+    to: Jinn-LICENSE.txt
+  - from: src/renderer/src/components/ui/RARE-UI-LICENSE.txt
+    to: RARE-UI-LICENSE.txt
   - from: ../../packages
     to: packages
     filter:
@@ -20,6 +24,7 @@ extraResources:
       - "host-sdk/src/**/*"
       - "pi-ext-*/package.json"
       - "pi-ext-*/src/**/*"
+      - "!pi-ext-*/src/builtin-client.json"
       - "pi-ext-*/skills/**/*"
 mac:
   icon: resources/icon.icns
