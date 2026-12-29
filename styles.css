@@ -96,6 +96,16 @@ h1, h2, h3, h4, p { margin-top: 0; }
 }
 .header-cta:hover { background: var(--accent-bright); transform: translateY(-1px); }
 
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.github-link:hover { background: var(--surface-strong); }
+
 /* Type */
 .eyebrow, .section-label {
   display: inline-flex;
@@ -429,6 +439,22 @@ html[lang="zh-CN"] .hero-lead { line-height: 1.86; }
   .legal-body th, .legal-body td { padding: 2px 0; border: 0; }
   .legal-body td::before { content: attr(data-label); display: block; margin-bottom: 2px; color: var(--text); font-size: 12px; font-weight: 620; }
 }
+@media (min-width: 721px) and (max-width: 960px) {
+  .home-header { gap: 16px; }
+  .home-header .site-nav { gap: 10px; }
+  .home-header .site-nav a { font-size: 12px; }
+  .home-header .header-actions { gap: 6px; }
+  .home-header .header-actions .header-cta { padding-inline: 10px; }
+}
+@media (max-width: 420px) {
+  .home-header, .home-header .header-actions { gap: 6px; }
+  .home-header .header-actions .header-cta { padding-inline: 10px; }
+  .home-header .header-actions .language-toggle { padding-inline: 5px; }
+}
+@media (max-width: 360px) {
+  .github-link svg { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
