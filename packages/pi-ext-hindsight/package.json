@@ -1,0 +1,19 @@
+{
+  "name": "@jinn/pi-ext-hindsight",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hindsight 语义记忆：按范围召回、自动留存、反思归纳与本地服务管理。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "Hindsight 语义记忆",
+    "hostFacets": ["lifecycle", "ui", "secrets", "cursors", "goals", "safety", "memory"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

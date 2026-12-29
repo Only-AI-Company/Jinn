@@ -1,0 +1,25 @@
+{
+  "name": "@jinn/pi-ext-office-docs",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "读取并解析办公文档（PDF、Word、Excel、PPT）与文档生成技能。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "办公文档",
+    "hostFacets": [
+      "attachments"
+    ]
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  }
+}

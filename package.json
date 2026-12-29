@@ -1,0 +1,33 @@
+{
+  "name": "jinn",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @jinn/desktop dev",
+    "build": "pnpm --filter @jinn/desktop build",
+    "typecheck": "pnpm --filter @jinn/desktop typecheck",
+    "test": "pnpm --filter @jinn/desktop test",
+    "test:smoke": "pnpm --filter @jinn/desktop test:smoke",
+    "test:app": "pnpm --filter @jinn/desktop test:app",
+    "verify:app": "pnpm verify && pnpm test:app",
+    "verify": "pnpm typecheck && pnpm build && pnpm test",
+    "check:staged": "node scripts/check-staged.mjs",
+    "smoke:pi": "pnpm --filter @jinn/desktop smoke:pi",
+    "package:mac": "pnpm --filter @jinn/desktop package:mac",
+    "verify:release": "pnpm --filter @jinn/desktop verify:release",
+    "gmail:builtin-client": "node scripts/gmail-builtin-client.mjs"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild",
+      "sharp"
+    ]
+  },
+  "packageManager": "pnpm@10.11.0"
+}

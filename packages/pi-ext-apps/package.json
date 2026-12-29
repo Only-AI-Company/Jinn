@@ -1,0 +1,25 @@
+{
+  "name": "@jinn/pi-ext-apps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "发现并控制 Jinn 托管的本地轻应用。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "轻应用",
+    "hostFacets": [
+      "apps"
+    ]
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  }
+}

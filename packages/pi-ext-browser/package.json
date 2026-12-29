@@ -1,0 +1,19 @@
+{
+  "name": "@jinn/pi-ext-browser",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "内置双配置 Chromium 浏览器，支持网页自动化与人工登录交接。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "内置浏览器",
+    "hostFacets": ["browser", "safety"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

@@ -1,0 +1,42 @@
+node_modules/
+dist/
+out/
+release/
+coverage/
+.DS_Store
+*.log
+*.local
+.env
+.env.*
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.tsbuildinfo
+tmp/
+.worktrees/
+artifacts/
+# Staged by scripts/prepare-agent-browser.mjs at packaging time, never committed.
+apps/desktop/resources/agent-browser
+apps/desktop/resources/agent-browser.LICENSE
+# The Google client a packaged build carries, generated from JINN_GMAIL_CLIENT_ID/SECRET.
+packages/pi-ext-gmail/src/builtin-client.json
+packages/pi-ext-github/src/builtin-client.json
+
+# Local conversation exports, runtime data and diagnostics
+.jinn/
+*.jsonl
+*.sqlite.before-migration-*
+*.sqlite-journal
+*.db
+*.db-shm
+*.db-wal
+logs/
+settings.local.json
+
+# OAuth downloads and signing credentials
+client_secret*.json
+credentials.json
+*.pem
+*.p12
+*.p8
+*.key

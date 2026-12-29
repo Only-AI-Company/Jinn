@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Fast local pre-commit gate: only checks staged files (<1s).
+# Heavy build, unit tests, and Electron smoke tests live in `scripts/git-hooks/pre-push`.
+set -euo pipefail
+if ! command -v pnpm >/dev/null 2>&1; then
+  NVM_BIN="$(ls -d "$HOME/.nvm/versions/node/"*/bin 2>/dev/null | tail -1 || true)"
+  export PATH="${NVM_BIN:+$NVM_BIN:}$HOME/.local/share/pnpm:/opt/homebrew/bin:/usr/local/bin:$PATH"
+fi
+pnpm check:staged

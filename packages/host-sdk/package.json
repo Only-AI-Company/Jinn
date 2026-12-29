@@ -1,0 +1,10 @@
+{
+  "name": "@jinn/host-sdk",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared typed contract between Jinn Host runtime and pluggable Pi extensions.",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

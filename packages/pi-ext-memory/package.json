@@ -1,0 +1,19 @@
+{
+  "name": "@jinn/pi-ext-memory",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "长期记忆（MEMORY.md）、技能、目标与定时任务管理。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "长期记忆",
+    "hostFacets": ["memory", "goals", "rhythms", "notifications"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

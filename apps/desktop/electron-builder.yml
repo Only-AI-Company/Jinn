@@ -1,0 +1,43 @@
+appId: com.jinn.desktop
+productName: Jinn
+directories:
+  output: ../../release
+  buildResources: resources
+# Applies the shared security fuses (scripts/electron-fuses.config.mjs) and
+# removes default_app.asar before electron-builder signs the bundle.
+afterPack: scripts/afterPack.mjs
+files:
+  - out/**/*
+  - package.json
+asarUnpack:
+  - "**/*.node"
+  - out/native/jinn-keychain-helper
+extraResources:
+  - from: ../../packages
+    to: packages
+    filter:
+      - "host-sdk/package.json"
+      - "host-sdk/src/**/*"
+      - "pi-ext-*/package.json"
+      - "pi-ext-*/src/**/*"
+      - "pi-ext-*/skills/**/*"
+mac:
+  icon: resources/icon.icns
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  # The main process loads an unsigned native module, so it alone has library validation off.
+  # Helpers (renderer, GPU, plugin, utility) get only what V8 needs.
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.inherit.plist
+  extendInfo:
+    NSAppleEventsUsageDescription: "Jinn 需要通过 macOS 自动化访问「日历」与「提醒事项」，用于按需读写日程、同步提醒以及触发白名单到点任务。"
+  # jinn-keychain-helper is signed at build time with the minimal
+  # entitlements.helper.plist (hardened runtime, no CS exemptions); skip
+  # electron-builder's re-sign so that signature survives the packaging run.
+  signIgnore:
+    - 'app\.asar\.unpacked/out/native/jinn-keychain-helper$'
+  target:
+    - target: dir
+      arch:
+        - arm64

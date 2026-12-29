@@ -1,0 +1,19 @@
+{
+  "name": "@jinn/pi-ext-partners",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "伙伴名录与主 Agent 委派协作（支持本地 CLI 与独立会话）。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "伙伴协作",
+    "hostFacets": ["partners", "safety"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

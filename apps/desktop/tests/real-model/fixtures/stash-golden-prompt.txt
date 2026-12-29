@@ -1,0 +1,22 @@
+请将下面的 Stash 示例手册全文存入知识库，在测试主目录下查找“蓝桥演示.stoverride”，将该文件原样另存进知识库。不要修改原文件。
+核对手册和配置的差异，记住维护要点，把手册和配置登记为资产，建立关联。检查是否能检索到归档内容，并返回可打开的引用和核对结果。
+===============================
+# Stash 蓝桥演示维护手册
+
+蓝桥演示仅用于测试归档，所有节点和地址均为虚构。
+蓝桥演示的维护规则是每次调整前先比对原配置，检查探测地址的格式。不要从演示环境发起实际网络请求。
+
+## 示例配置
+
+```yaml
+name: 蓝桥演示
+desc: 虚构的双节点切换场景
+proxy-groups:
+  - name: 蓝桥演示组
+    type: fallback
+    proxies:
+      - Sample-A
+      - Sample-B
+    url: [https://probe.example.org/generate_204](https://probe.example.org/generate_204)
+    interval: 300
+```

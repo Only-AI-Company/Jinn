@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Full pre-push verification gate: typecheck, build, unit tests, and Electron smoke tests.
+# Enable all versioned hooks with:
+#   git config core.hooksPath scripts/git-hooks
+# or invoke from .git/hooks/pre-push.
+set -euo pipefail
+# Git exports GIT_DIR/GIT_WORK_TREE/GIT_INDEX_FILE (and friends) into hook environments. The test
+# suite spawns git subprocesses (workspace-snapshot, automation-hardening, github-extension
+# fixtures); with those variables inherited, the fixtures resolve THIS repository's object database
+# and index instead of their own temp repos — their commits fail the gate and the fixture files
+# land in the developer's index. Run the gate in a normal-shell environment instead.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_COMMON_DIR GIT_PREFIX
+if ! command -v pnpm >/dev/null 2>&1; then
+  NVM_BIN="$(ls -d "$HOME/.nvm/versions/node/"*/bin 2>/dev/null | tail -1 || true)"
+  export PATH="${NVM_BIN:+$NVM_BIN:}$HOME/.local/share/pnpm:/opt/homebrew/bin:/usr/local/bin:$PATH"
+fi
+pnpm verify
+pnpm --filter @jinn/desktop exec vitest run --config vitest.smoke.config.ts

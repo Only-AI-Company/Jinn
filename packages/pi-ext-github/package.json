@@ -1,0 +1,22 @@
+{
+  "name": "@jinn/pi-ext-github",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GitHub 集成：OAuth 一键授权、仓库/Issue/PR/Actions 管理与收件箱通知同步。",
+  "dependencies": {
+    "@jinn/host-sdk": "workspace:*"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "GitHub",
+    "hostFacets": ["secrets", "cursors", "oauth", "inbox", "ui", "safety", "blobs"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

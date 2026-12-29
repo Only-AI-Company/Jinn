@@ -1,0 +1,10 @@
+{
+  "name": "@jinn/asset-eidos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Eidos-backed personal asset storage adapter",
+  "dependencies": {
+    "@eidos.space/eidos-file": "4.1.0"
+  }
+}

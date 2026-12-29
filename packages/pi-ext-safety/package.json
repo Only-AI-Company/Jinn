@@ -1,0 +1,18 @@
+{
+  "name": "@jinn/pi-ext-safety",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "安全边界保护：三条硬红线、外发审批、幂等审计与大输出落盘。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0"
+  },
+  "jinn": {
+    "displayName": "安全边界",
+    "hostFacets": ["safety"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

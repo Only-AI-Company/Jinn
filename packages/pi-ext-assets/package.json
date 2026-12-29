@@ -1,0 +1,25 @@
+{
+  "name": "@jinn/pi-ext-assets",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "基于 Eidos 运行时的本地结构化个人资产管理。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "个人资产",
+    "hostFacets": [
+      "assets"
+    ]
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  }
+}

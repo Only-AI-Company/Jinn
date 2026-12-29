@@ -1,0 +1,19 @@
+{
+  "name": "@jinn/pi-ext-inbox",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "通用收件箱读写、标记与多来源聚合入箱能力。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "收件箱",
+    "hostFacets": ["inbox"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

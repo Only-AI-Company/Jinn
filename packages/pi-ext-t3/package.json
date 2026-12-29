@@ -1,0 +1,21 @@
+{
+  "name": "@jinn/pi-ext-t3",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "T3 Code Partner runtime adapter over Jinn's vendor-neutral MCP HostBridge.",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "T3 Code Runtime",
+    "hostFacets": ["mcp", "oauth", "secrets", "ui", "partners"],
+    "runtimeExtension": "./src/adapter.ts"
+  },
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  }
+}

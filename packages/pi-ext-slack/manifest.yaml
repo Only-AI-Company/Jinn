@@ -1,0 +1,26 @@
+display_information:
+  name: Jinn Personal Agent
+  description: Jinn 个人桌面 Agent 的远程通知、单次审批与对话通道（Socket Mode）
+  background_color: "#111827"
+features:
+  bot_user:
+    display_name: Jinn
+    always_online: true
+oauth_config:
+  scopes:
+    bot:
+      - im:history
+      - im:read
+      - im:write
+      - chat:write
+      - app_mentions:read
+settings:
+  event_subscriptions:
+    bot_events:
+      - message.im
+      - app_mention
+  interactivity:
+    is_enabled: true
+  org_deploy_enabled: false
+  socket_mode_enabled: true
+  token_rotation_enabled: false

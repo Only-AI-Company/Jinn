@@ -1,0 +1,20 @@
+{
+  "name": "@jinn/pi-ext-gmail",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gmail 集成：OAuth 登录、收件箱增量同步、检索阅读与审批发送。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "Gmail",
+    "hostFacets": ["secrets", "cursors", "oauth", "inbox", "ui", "blobs", "safety"],
+    "legacyNames": { "extensionId": "@jinn/pi-ext-gmail", "secretPrefix": "gmail:" }
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

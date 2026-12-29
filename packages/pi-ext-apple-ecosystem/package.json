@@ -1,0 +1,19 @@
+{
+  "name": "@jinn/pi-ext-apple-ecosystem",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "macOS 日历与提醒事项集成，支持白名单读写、收件箱同步、自动化权限探测与到点任务触发。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "Apple 生态",
+    "hostFacets": ["inbox", "cursors", "ui", "channels", "lifecycle"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}

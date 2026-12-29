@@ -1,0 +1,19 @@
+{
+  "name": "@jinn/pi-ext-terminal",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "沙箱隔离的交互式终端与长时运行命令支持，可实时读取屏幕输出。",
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "typebox": "*"
+  },
+  "jinn": {
+    "displayName": "终端",
+    "hostFacets": ["terminal", "safety"]
+  },
+  "pi": {
+    "extensions": ["./src/index.ts"],
+    "skills": ["./skills"]
+  }
+}
