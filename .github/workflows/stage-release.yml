@@ -1,0 +1,49 @@
+name: Attach verified installers to a draft
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+        description: Successful installer build run ID
+      tag:
+        required: true
+        description: Existing release tag (vX.Y.Z)
+permissions:
+  actions: read
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - name: Check source, verify both archives and upload to an empty draft
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          repo="repos/$GH_REPO"
+          sha=$(gh api "$repo/git/ref/tags/$TAG" --jq .object.sha)
+          run="$repo/actions/runs/$RUN_ID"
+          gh api "$run" | jq -e --arg sha "$sha" --arg tag "$TAG" --arg repo "$GH_REPO" '
+            .head_sha == $sha and .head_branch == $tag and .head_repository.full_name == $repo
+            and .path == ".github/workflows/release-build.yml" and .conclusion == "success"
+            and (.event == "push" or .event == "workflow_dispatch")' >/dev/null
+          gh release view "$TAG" --json isDraft,assets | jq -e '.isDraft and (.assets | length == 0)'
+          gh api "$run/artifacts" > artifacts.json
+          for file in Jinn-linux-x64.AppImage Jinn-win-x64.exe; do
+            read -r id digest < <(jq -er --arg name "${file%.*}" '
+              [.artifacts[] | select(.name == $name and .expired == false)] |
+              select(length == 1) | .[0] | [.id, .digest] | @tsv' artifacts.json)
+            gh api "$repo/actions/artifacts/$id/zip" > bundle.zip
+            echo "${digest#sha256:}  bundle.zip" | sha256sum -c -
+            test "$(unzip -Z1 bundle.zip)" = "$file"
+            unzip -p bundle.zip > "$file"
+            test -s "$file"
+          done
+          sha256sum Jinn-linux-x64.AppImage Jinn-win-x64.exe | tee SHA256SUMS.txt
+          gh release upload "$TAG" Jinn-linux-x64.AppImage Jinn-win-x64.exe SHA256SUMS.txt
