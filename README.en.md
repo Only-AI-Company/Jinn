@@ -41,8 +41,12 @@ Use Git, Node.js 24 and pnpm 10.11.0. On macOS, you also need the Swift compiler
 git clone https://github.com/Only-AI-Company/Jinn.git
 cd Jinn
 pnpm install --frozen-lockfile
-pnpm dev
 ```
+
+Choose the launch command for your system.
+
+- macOS and Linux use `pnpm dev`.
+- On Windows, use `pnpm --filter @jinn/desktop dev:raw` to start Electron Vite directly. This avoids a drive-letter import error in the default launcher. The command has not been tested on a Windows machine.
 
 Run `pnpm typecheck` and `pnpm build` to check types and compile the app. See [Contributing](CONTRIBUTING.md) for tests and packaging.
 

@@ -43,8 +43,12 @@ Jinn 是基于 Pi 的个人桌面 AI 工作台。你可以把一次对话变成�
 git clone https://github.com/Only-AI-Company/Jinn.git
 cd Jinn
 pnpm install --frozen-lockfile
-pnpm dev
 ```
+
+安装完成后，按系统选择启动命令。
+
+- macOS 和 Linux 使用 `pnpm dev`。
+- Windows 使用 `pnpm --filter @jinn/desktop dev:raw`，直接启动 Electron Vite，避开默认脚本对 Windows 盘符的处理问题。此步骤尚未在 Windows 实机验证。
 
 只想检查代码时，可用 `pnpm typecheck` 和 `pnpm build`。后者编译应用，不生成安装包。[贡献指南](CONTRIBUTING.md) 列出了测试与打包流程。
 
